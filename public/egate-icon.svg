@@ -1,8 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="VizyGate">
-  <title>VizyGate</title>
-  <path d="M32 3 L57 17.5 V46.5 L32 61 L7 46.5 V17.5 Z" fill="#0c4a6e" stroke="#0c4a6e" stroke-width="4" stroke-linejoin="round"/>
-  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="7">
-    <path d="M23 32 H37" stroke="#0891b2"/>
-    <path d="M41 20 H23 V44 H41" stroke="#ffffff"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="28 60 456 412" role="img" aria-label="VizyGate"><title>VizyGate</title><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="40" y1="120" x2="476" y2="120"><stop offset="0" stop-color="#0369a1"/><stop offset="0.55" stop-color="#0891b2"/><stop offset="1" stop-color="#059669"/></linearGradient></defs><g id="icon"><path transform="translate(117.3 452)" d="M273.98 -266.76 179.36 0.0H98.04L3.42 -266.76H72.58L138.7 -65.36L205.2 -266.76Z" fill="#082f49"/><path d="M40 176Q250 30 476 108Q260 66 40 176Z" fill="url(#g)"/></g></svg>
