@@ -63,7 +63,7 @@ const CompanyDetail = () => {
 
   // Registration first, then the latest status change (only the latest is stored).
   const history = [
-    { color: "#0b5d93", children: (<><b>Registered</b><div className="muted">{formatDate(company.createdAt)}</div></>) },
+    { color: "#0e7490", children: (<><b>Registered</b><div className="muted">{formatDate(company.createdAt)}</div></>) },
   ];
   if (company.statusUpdatedAt && company.approvalStatus !== "pending") {
     history.push({
@@ -168,7 +168,7 @@ const CompanyDetail = () => {
                     title={
                       <>
                         {fullName(user)}{" "}
-                        <Tag bordered={false} color={user.userType === "superAdmin" ? "blue" : "default"} style={{ marginLeft: 4 }}>
+                        <Tag bordered={false} color={user.userType === "superAdmin" ? "cyan" : "default"} style={{ marginLeft: 4 }}>
                           {user.userType === "superAdmin" ? "Main admin" : "Office admin"}
                         </Tag>
                       </>
@@ -188,7 +188,7 @@ const CompanyDetail = () => {
                 <List.Item>
                   <List.Item.Meta
                     avatar={
-                      <div className="stat-icon" style={{ width: 34, height: 34, fontSize: 15, background: "#eef3f8", color: "#0b5d93" }}>
+                      <div className="stat-icon" style={{ width: 34, height: 34, fontSize: 15, background: "#eef3f8", color: "#0e7490" }}>
                         <EnvironmentOutlined />
                       </div>
                     }

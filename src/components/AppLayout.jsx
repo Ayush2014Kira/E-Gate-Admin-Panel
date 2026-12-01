@@ -104,11 +104,11 @@ const AppLayout = () => {
             : { position: "sticky", top: 0, height: "100vh" }
         }
       >
-        <img src={`${import.meta.env.BASE_URL}egate-logo-white.svg`} alt="E-Gate" className="sider-logo" />
+        <img src={`${import.meta.env.BASE_URL}egate-logo-white.svg`} alt="VizyGate" className="sider-logo" />
         <div className="sider-section">MANAGE</div>
         <Menu theme="dark" mode="inline" selectedKeys={selected ? [selected] : []} items={nav} onClick={go} />
         <div className="sider-footer">
-          <Avatar style={{ background: "linear-gradient(135deg, #3ba1e1, #0b5d93)", flexShrink: 0 }}>{initial}</Avatar>
+          <Avatar style={{ background: "linear-gradient(135deg, #0891b2, #0e7490)", flexShrink: 0 }}>{initial}</Avatar>
           <div className="who">
             <div style={{ fontWeight: 700 }}>{admin.name || "Admin"}</div>
             <div className="email">{admin.email}</div>
@@ -139,7 +139,7 @@ const AppLayout = () => {
           )}
           <Dropdown menu={accountMenu} trigger={["click"]}>
             <Button type="text" style={{ display: "flex", alignItems: "center", gap: 8, height: 40 }}>
-              <Avatar size="small" style={{ background: "linear-gradient(135deg, #3ba1e1, #0b5d93)" }}>
+              <Avatar size="small" style={{ background: "linear-gradient(135deg, #0891b2, #0e7490)" }}>
                 {initial}
               </Avatar>
               {!isMobile && <span>{admin.name || admin.email}</span>}

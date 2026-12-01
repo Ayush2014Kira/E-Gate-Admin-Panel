@@ -8,9 +8,9 @@ import "./index.css";
 
 const theme = {
   token: {
-    colorPrimary: "#0b5d93",
-    colorLink: "#0b5d93",
-    colorText: "#0f2a3f",
+    colorPrimary: "#0e7490",
+    colorLink: "#0e7490",
+    colorText: "#082f49",
     colorTextSecondary: "#5b6b7d",
     // Same darker borders as the VMS app: inputs / selects, then cards, tables and dividers
     colorBorder: "#c9cdd2",
@@ -24,7 +24,7 @@ const theme = {
     Layout: { headerBg: "transparent", bodyBg: "#f4f7fb" },
     Card: { headerFontSize: 14 },
     Table: { headerBg: "#f8fafc", headerColor: "#5b6b7d", rowHoverBg: "#f3f8fd" },
-    Button: { fontWeight: 600, primaryShadow: "0 6px 16px -6px rgba(11, 93, 147, 0.55)" },
+    Button: { fontWeight: 600, primaryShadow: "0 6px 16px -6px rgba(14, 116, 144, 0.55)" },
     Segmented: { itemSelectedBg: "#ffffff", trackBg: "#eef3f8" },
   },
 };

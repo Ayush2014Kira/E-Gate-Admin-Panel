@@ -17,7 +17,7 @@ const STATUS_LABEL = { trial: "Trial", active: "Active", replaced: "Replaced", c
 // A trial / active period whose end date has passed is over, whatever its stored status says
 const periodStatus = (s) => (["trial", "active"].includes(s.status) && s.endAt && new Date(s.endAt) < new Date() ? "ended" : s.status);
 
-const usageColor = (pct) => (pct >= 100 ? "#dc2626" : pct >= 80 ? "#f59e0b" : "#3ba1e1");
+const usageColor = (pct) => (pct >= 100 ? "#dc2626" : pct >= 80 ? "#f59e0b" : "#0891b2");
 
 // Company detail: the plan now, usage against its limits, buttons to change it, and every period so far
 const SubscriptionCard = ({ company }) => {
@@ -25,7 +25,7 @@ const SubscriptionCard = ({ company }) => {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const [modal, setModal] = useState(null); // "assign" | "extend" | "request"
-  // A plan request sent from the company's dashboard, waiting for the E-Gate team
+  // A plan request sent from the company's dashboard, waiting for the VizyGate team
   const [request, setRequest] = useState(null);
   const [declining, setDeclining] = useState(false);
   const [reply, setReply] = useState("");
@@ -173,7 +173,7 @@ const SubscriptionCard = ({ company }) => {
       align: "right",
       render: (_, s) => (
         <Space size={4}>
-          <Tag bordered={false} color={s.status === "cancelled" || s.status === "removed" ? "red" : ["replaced", "ended"].includes(periodStatus(s)) ? "default" : "blue"}>
+          <Tag bordered={false} color={s.status === "cancelled" || s.status === "removed" ? "red" : ["replaced", "ended"].includes(periodStatus(s)) ? "default" : "cyan"}>
             {periodStatus(s) === "ended" ? "Ended" : STATUS_LABEL[s.status]}
           </Tag>
           {s.canRemove && approved && (
@@ -250,7 +250,7 @@ const SubscriptionCard = ({ company }) => {
       {!hasPlan ? (
         <Empty
           image={Empty.PRESENTED_IMAGE_SIMPLE}
-          description={approved ? "No plan yet. Assign one so the company can use E-Gate." : "The company gets a plan when it is approved."}
+          description={approved ? "No plan yet. Assign one so the company can use VizyGate." : "The company gets a plan when it is approved."}
         />
       ) : (
         <>
@@ -361,7 +361,7 @@ const SubscriptionCard = ({ company }) => {
         destroyOnHidden
       >
         <p>The plan ends today with no grace days. The company can only view its data until a new plan starts.</p>
-        <Input.TextArea rows={2} maxLength={300} placeholder="Reason (only the E-Gate team sees it)" value={reason} onChange={(e) => setReason(e.target.value)} />
+        <Input.TextArea rows={2} maxLength={300} placeholder="Reason (only the VizyGate team sees it)" value={reason} onChange={(e) => setReason(e.target.value)} />
       </Modal>
     </Card>
   );

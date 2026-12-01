@@ -1,13 +1,13 @@
 :root {
-  --navy: #003557;
+  --navy: #0c4a6e;
   --navy-deep: #00243c;
-  --blue: #0b5d93;
-  --sky: #3ba1e1;
-  --ink: #0f2a3f;
+  --blue: #0e7490;
+  --sky: #0891b2;
+  --ink: #082f49;
   --muted: #5b6b7d;
   --line: #d6dee8;
   --bg: #f4f7fb;
-  --card-shadow: 0 1px 2px rgba(15, 42, 63, 0.04), 0 8px 24px -12px rgba(15, 42, 63, 0.12);
+  --card-shadow: 0 1px 2px rgba(8, 47, 73, 0.04), 0 8px 24px -12px rgba(8, 47, 73, 0.12);
 }
 
 * {
@@ -133,7 +133,7 @@ body {
 /* ---------- Layout ---------- */
 
 .app-sider.ant-layout-sider {
-  background: linear-gradient(180deg, var(--navy) 0%, #1e235f 100%);
+  background: linear-gradient(180deg, var(--navy) 0%, #083344 100%);
 }
 
 .app-sider .ant-layout-sider-children {
@@ -178,7 +178,7 @@ body {
 
 .app-sider .ant-menu-item-selected {
   color: #fff !important;
-  background: linear-gradient(90deg, rgba(59, 161, 225, 0.35), rgba(59, 161, 225, 0.12)) !important;
+  background: linear-gradient(90deg, rgba(8, 145, 178, 0.35), rgba(8, 145, 178, 0.12)) !important;
   box-shadow: inset 3px 0 0 var(--sky);
 }
 
@@ -260,8 +260,8 @@ body {
   border-radius: 16px;
   padding: 22px 28px;
   color: #fff;
-  background: linear-gradient(120deg, var(--navy) 0%, #1e235f 100%);
-  box-shadow: 0 16px 36px -22px rgba(0, 53, 87, 0.8);
+  background: linear-gradient(120deg, var(--navy) 0%, #083344 100%);
+  box-shadow: 0 16px 36px -22px rgba(12, 74, 110, 0.8);
   margin-bottom: 16px;
 }
 
@@ -355,7 +355,7 @@ body {
 .stat-card:hover,
 .stat-card:focus-visible {
   border-color: var(--sky);
-  box-shadow: 0 12px 26px -16px rgba(15, 42, 63, 0.35);
+  box-shadow: 0 12px 26px -16px rgba(8, 47, 73, 0.35);
   outline: none;
 }
 
@@ -492,7 +492,7 @@ body {
 
 .company-hero .cover {
   height: 96px;
-  background: radial-gradient(90% 160% at 0% 0%, rgba(59, 161, 225, 0.6) 0%, rgba(59, 161, 225, 0) 60%),
+  background: radial-gradient(90% 160% at 0% 0%, rgba(8, 145, 178, 0.6) 0%, rgba(8, 145, 178, 0) 60%),
     linear-gradient(120deg, var(--navy) 0%, var(--blue) 100%);
 }
 
@@ -524,7 +524,7 @@ body {
   padding: 4px;
   border-radius: 18px;
   background: #fff;
-  box-shadow: 0 8px 20px -10px rgba(15, 42, 63, 0.45);
+  box-shadow: 0 8px 20px -10px rgba(8, 47, 73, 0.45);
 }
 
 .mini-stat {
@@ -747,7 +747,7 @@ body {
   white-space: nowrap;
 }
 
-/* ---------- Login (same card as the E-Gate website's login and registration) ---------- */
+/* ---------- Login (same card as the VizyGate website's login and registration) ---------- */
 
 .login-page {
   min-height: 100vh;
@@ -757,8 +757,8 @@ body {
   padding: 32px 16px;
   font-family: Poppins, sans-serif;
   background-color: #eef4f9;
-  background-image: radial-gradient(circle at 0% 0%, rgba(59, 161, 225, 0.18) 0, transparent 40%),
-    radial-gradient(circle at 100% 100%, rgba(0, 53, 87, 0.14) 0, transparent 45%);
+  background-image: radial-gradient(circle at 0% 0%, rgba(8, 145, 178, 0.18) 0, transparent 40%),
+    radial-gradient(circle at 100% 100%, rgba(12, 74, 110, 0.14) 0, transparent 45%);
 }
 
 .login-card {
@@ -769,7 +769,7 @@ body {
   overflow: hidden;
   border-radius: 16px;
   background: #fff;
-  box-shadow: 0 20px 60px -20px rgba(0, 53, 87, 0.35);
+  box-shadow: 0 20px 60px -20px rgba(12, 74, 110, 0.35);
   animation: page-in 0.35s ease both;
 }
 
@@ -780,7 +780,7 @@ body {
   flex-direction: column;
   padding: 40px;
   color: #fff;
-  background: linear-gradient(160deg, #003557 0%, #1e235f 100%);
+  background: linear-gradient(160deg, #0c4a6e 0%, #083344 100%);
 }
 
 /* soft decorative rings */
@@ -803,7 +803,7 @@ body {
   height: 200px;
   right: -60px;
   bottom: -40px;
-  background: rgba(59, 161, 225, 0.08);
+  background: rgba(8, 145, 178, 0.08);
 }
 .login-aside > * {
   position: relative;
@@ -824,7 +824,7 @@ body {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #9fd4f5;
+  color: #a6e1ec;
 }
 
 .login-intro h1 {
@@ -878,7 +878,7 @@ body {
   justify-content: center;
   border-radius: 9999px;
   font-size: 13px;
-  color: #9fd4f5;
+  color: #a6e1ec;
   border: 1.5px solid rgba(255, 255, 255, 0.25);
 }
 
@@ -901,14 +901,14 @@ body {
   font-weight: 500;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #3ba1e1;
+  color: #0891b2;
 }
 
 .login-main h2 {
   margin: 4px 0 0;
   font-size: 24px;
   font-weight: 600;
-  color: #003557;
+  color: #0c4a6e;
 }
 
 .login-sub {
@@ -923,7 +923,7 @@ body {
   height: 4px;
   margin-top: 16px;
   border-radius: 9999px;
-  background: #3ba1e1;
+  background: #0891b2;
 }
 
 .login-form {
@@ -944,7 +944,7 @@ body {
   height: 46px;
   margin-top: 8px;
   font-weight: 500;
-  box-shadow: 0 8px 20px -8px rgba(59, 161, 225, 0.7);
+  box-shadow: 0 8px 20px -8px rgba(8, 145, 178, 0.7);
 }
 
 /* ---------- Small screens ---------- */
@@ -1040,7 +1040,7 @@ body {
 }
 
 .le-pill.is-live { background: #e6f6ec; color: #1a7f45; }
-.le-pill.is-draft { background: #e8f1fb; color: var(--blue); }
+.le-pill.is-draft { background: #e3f6f9; color: var(--blue); }
 .le-pill.is-unsaved { background: #fff4e0; color: #a35b00; }
 
 .le-actions {
@@ -1094,7 +1094,7 @@ body {
 .le-nav-item:focus-visible { outline: 2px solid var(--sky); outline-offset: 1px; }
 
 .le-nav-item.is-active {
-  background: #e8f1fb;
+  background: #e3f6f9;
   box-shadow: inset 3px 0 0 var(--blue);
 }
 
@@ -1246,7 +1246,7 @@ body {
 
 .le-item.is-open {
   border-color: #b9d4ee;
-  box-shadow: 0 6px 18px -12px rgba(11, 93, 147, 0.5);
+  box-shadow: 0 6px 18px -12px rgba(14, 116, 144, 0.5);
 }
 
 .le-item-head {
@@ -1280,7 +1280,7 @@ body {
   width: 30px;
   height: 30px;
   border-radius: 8px;
-  background: #e8f1fb;
+  background: #e3f6f9;
   color: var(--blue);
 }
 
@@ -1380,7 +1380,7 @@ body {
   overflow: hidden;
   border-radius: 10px;
   background: #fff;
-  box-shadow: 0 10px 30px -16px rgba(15, 42, 63, 0.45);
+  box-shadow: 0 10px 30px -16px rgba(8, 47, 73, 0.45);
 }
 
 .le-preview-stage iframe {

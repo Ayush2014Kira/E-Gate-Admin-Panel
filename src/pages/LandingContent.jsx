@@ -186,7 +186,7 @@ const SECTIONS = [
     about: "The last call-to-action box and the footer.",
     groups: [
       { path: "cta", title: "Call-to-action box", fields: [text("title", "Heading", 120, { wide: true }), area("text", "Text", 300), text("primaryCta", "Main button", 40, { hint: "Opens Register" }), text("secondaryCta", "Second button", 40, { hint: "Opens Login" })] },
-      { path: "footer", title: "Footer", fields: [area("about", "About E-Gate", 300), text("whyTitle", "Ticks heading", 40, { wide: true }), points("points", "Ticks", 5, 60, "Add tick")] },
+      { path: "footer", title: "Footer", fields: [area("about", "About VizyGate", 300), text("whyTitle", "Ticks heading", 40, { wide: true }), points("points", "Ticks", 5, 60, "Add tick")] },
     ],
   },
 ];
@@ -494,7 +494,7 @@ const LandingContent = () => {
     });
   const reset = () =>
     modal.confirm({
-      title: "Start again from E-Gate's default texts?",
+      title: "Start again from VizyGate's default texts?",
       content: "Your draft is replaced by the default content. The live page changes only when you publish.",
       okText: "Reset draft",
       okButtonProps: { danger: true },
@@ -521,7 +521,7 @@ const LandingContent = () => {
     : state.hasUnpublishedChanges
       ? { cls: "is-draft", text: "Draft saved, not published" }
       : { cls: "is-live", text: "Live page is up to date" };
-  const lastPublished = state.publishedAt ? `Published ${new Date(state.publishedAt).toLocaleString()}` : "Showing E-Gate's default content";
+  const lastPublished = state.publishedAt ? `Published ${new Date(state.publishedAt).toLocaleString()}` : "Showing VizyGate's default content";
 
   const preview = <Preview frameRef={frameRef} device={device} setDevice={setDevice} onLoad={() => send(frameRef.current?.contentWindow)} />;
 

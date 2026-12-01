@@ -90,7 +90,7 @@ const Admins = () => {
       render: (_, a) => (
         <>
           <div style={{ fontWeight: 600 }}>
-            {a.name || "—"} {a._id === me._id && <Tag color="blue">You</Tag>}
+            {a.name || "—"} {a._id === me._id && <Tag color="cyan">You</Tag>}
             {a.fromEnv && <Tag>Main login</Tag>}
           </div>
           <div className="muted">{a.email}</div>

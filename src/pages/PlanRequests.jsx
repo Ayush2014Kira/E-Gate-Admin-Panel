@@ -8,7 +8,7 @@ import { formatDay, planRequestText } from "../components/plan";
 // Approving opens the company's plan form filled in with the request; declining emails the company.
 
 const STATUS = {
-  pending: { color: "blue", label: "Waiting" },
+  pending: { color: "cyan", label: "Waiting" },
   approved: { color: "green", label: "Approved" },
   declined: { color: "red", label: "Declined" },
   withdrawn: { color: "default", label: "Withdrawn" },

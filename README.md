@@ -1,6 +1,6 @@
-# E-Gate Admin Panel
+# VizyGate Admin Panel
 
-Internal panel for the E-Gate team. New companies that register on E-Gate start as **Pending** and
+Internal panel for the VizyGate team. New companies that register on VizyGate start as **Pending** and
 cannot log in until someone approves them here.
 
 | Status    | Can log in? | What the panel can do        |

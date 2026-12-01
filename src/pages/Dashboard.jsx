@@ -198,7 +198,7 @@ const Dashboard = () => {
           </Card>
         </Col>
         <Col xs={24} lg={10}>
-          <Card className="panel" title="Across E-Gate" style={{ height: "100%" }} loading={!stats}>
+          <Card className="panel" title="Across VizyGate" style={{ height: "100%" }} loading={!stats}>
             {[
               { icon: <RiseOutlined />, label: "New in the last 7 days", value: stats?.newThisWeek, tint: "#e0f2fe", color: "#0369a1" },
               { icon: <TeamOutlined />, label: "Users in all companies", value: stats?.users, tint: "#ede9fe", color: "#6d28d9" },

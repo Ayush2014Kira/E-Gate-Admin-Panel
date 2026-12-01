@@ -4,7 +4,7 @@ import { ArrowRightOutlined, LockOutlined, MailOutlined, SafetyCertificateOutlin
 import { useAuth } from "../auth";
 import { errorMessage } from "../api";
 
-// Same card as the E-Gate website's login and registration: navy panel on the left, form on the right
+// Same card as the VizyGate website's login and registration: navy panel on the left, form on the right
 const POINTS = [
   { icon: <SafetyCertificateOutlined />, title: "Approve new companies", desc: "Registrations wait for your review" },
   { icon: <StopOutlined />, title: "Suspend in one click", desc: "Everyone in that company is logged out" },
@@ -31,7 +31,7 @@ const Login = () => {
     <ConfigProvider
       theme={{
         token: {
-          colorPrimary: "#3ba1e1",
+          colorPrimary: "#0891b2",
           borderRadius: 8,
           controlHeight: 42,
           fontSize: 14,
@@ -42,7 +42,7 @@ const Login = () => {
       <div className="login-page">
         <div className="login-card">
           <aside className="login-aside">
-            <img src={`${import.meta.env.BASE_URL}egate-logo-white.svg`} alt="E-Gate" className="login-logo" />
+            <img src={`${import.meta.env.BASE_URL}egate-logo-white.svg`} alt="VizyGate" className="login-logo" />
 
             <div className="login-intro">
               <span className="login-eyebrow">Admin panel</span>
@@ -62,7 +62,7 @@ const Login = () => {
               ))}
             </ol>
 
-            <p className="login-foot">E-Gate visitor management</p>
+            <p className="login-foot">VizyGate visitor management</p>
           </aside>
 
           <main className="login-main">

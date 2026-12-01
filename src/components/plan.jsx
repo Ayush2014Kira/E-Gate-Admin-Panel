@@ -299,7 +299,7 @@ export const PlanModal = ({ open, mode = "assign", company, current, usage, onCl
           </Space>
         )}
         <Form.Item name="note" label="Note" style={{ marginBottom: error ? 12 : 0 }}>
-          <Input.TextArea rows={2} maxLength={300} placeholder="Only the E-Gate team sees this" />
+          <Input.TextArea rows={2} maxLength={300} placeholder="Only the VizyGate team sees this" />
         </Form.Item>
       </Form>
       {error && <Alert type="error" message={error} showIcon />}
