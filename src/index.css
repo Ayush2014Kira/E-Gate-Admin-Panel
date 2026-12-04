@@ -1424,3 +1424,44 @@ body {
   .le-fields { grid-template-columns: minmax(0, 1fr); }
   .le-actions { width: 100%; }
 }
+
+/* ---------- Visitor feedback ---------- */
+
+.vf-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
+  color: inherit;
+}
+
+.vf-bar:hover {
+  color: inherit;
+}
+
+.vf-bar__label {
+  width: 34px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.vf-bar__track {
+  flex: 1;
+  height: 10px;
+  border-radius: 999px;
+  background: #eef3f8;
+  overflow: hidden;
+}
+
+.vf-bar__fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+
+.vf-bar__count {
+  width: 36px;
+  text-align: right;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}

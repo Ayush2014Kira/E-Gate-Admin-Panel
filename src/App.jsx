@@ -10,7 +10,10 @@ import Admins from "./pages/Admins";
 import Account from "./pages/Account";
 import Plans from "./pages/Plans";
 import PlanRequests from "./pages/PlanRequests";
+import Payments from "./pages/Payments";
+import BillingSettings from "./pages/BillingSettings";
 import LandingContent from "./pages/LandingContent";
+import VisitFeedback from "./pages/VisitFeedback";
 
 const App = () => {
   const { admin } = useAuth();
@@ -40,6 +43,9 @@ const App = () => {
         <Route path="/companies/:id" element={<CompanyDetail />} />
         <Route path="/plans" element={<Plans />} />
         <Route path="/plan-requests" element={<PlanRequests />} />
+        <Route path="/payments" element={<Payments />} />
+        <Route path="/billing-settings" element={<BillingSettings />} />
+        <Route path="/visit-feedback" element={<VisitFeedback />} />
         <Route path="/landing" element={<LandingContent />} />
         <Route path="/admins" element={<Admins />} />
         <Route path="/account" element={<Account />} />

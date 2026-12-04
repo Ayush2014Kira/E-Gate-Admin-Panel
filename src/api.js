@@ -26,6 +26,9 @@ export const setToken = (token) => {
   }
 };
 
+// Invoice pages are served by the backend (signed link from the payment list)
+export const invoiceHref = (path) => (path ? `${imgUrl}${path}` : "");
+
 export const logoUrl = (companyLogo) =>
   companyLogo ? `${imgUrl}/uploads/CompanyLogo/${encodeURIComponent(companyLogo)}` : null;
 
@@ -83,6 +86,14 @@ const api = {
   // Plan requests sent from company dashboards; approved through setSubscription with requestId
   planRequests: (params) => http.get("/planRequests", { params }).then(data),
   declinePlanRequest: (id, reply) => http.post(`/planRequests/${id}/decline`, { reply }).then(data),
+  // Online plan payments (Razorpay) and VizyGate's own billing details for GST invoices
+  payments: (params) => http.get("/payments", { params }).then(data),
+  applyPayment: (id) => http.post(`/payments/${id}/apply`, {}).then(data),
+  billingSettings: () => http.get("/billingSettings").then(data),
+  saveBillingSettings: (body) => http.post("/billingSettings", body).then(data),
+  // Visitor ratings of the VizyGate check-in (only the VizyGate team sees them) and the per-company switch
+  visitFeedback: (params) => http.get("/visitFeedback", { params }).then(data),
+  setCompanyVisitFeedback: (id, enabled) => http.post(`/companies/${id}/visitFeedback`, { enabled }).then(data),
   plans: () => http.get("/plans").then(data),
   savePlan: (plan) => http.post("/plans", plan).then(data),
   // Refused (409) while a company is on the plan

@@ -11,6 +11,9 @@ import {
   LogoutOutlined,
   MenuOutlined,
   TeamOutlined,
+  CreditCardOutlined,
+  AuditOutlined,
+  StarOutlined,
 } from "@ant-design/icons";
 import dayjs from "dayjs";
 import { useAuth } from "../auth";
@@ -68,6 +71,9 @@ const AppLayout = () => {
         </>
       ),
     },
+    { key: "/payments", icon: <CreditCardOutlined />, label: "Payments" },
+    { key: "/billing-settings", icon: <AuditOutlined />, label: "Billing settings" },
+    { key: "/visit-feedback", icon: <StarOutlined />, label: "Visitor feedback" },
     { key: "/landing", icon: <GlobalOutlined />, label: "Landing page" },
     { key: "/admins", icon: <TeamOutlined />, label: "Admin users" },
   ];

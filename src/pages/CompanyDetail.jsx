@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { Alert, Breadcrumb, Card, Col, Descriptions, Empty, List, Result, Row, Skeleton, Tag, Timeline } from "antd";
+import { Alert, App, Breadcrumb, Card, Col, Descriptions, Empty, List, Result, Row, Skeleton, Switch, Tag, Timeline } from "antd";
 import { EnvironmentOutlined, IdcardOutlined, ShopOutlined, TeamOutlined, UserOutlined } from "@ant-design/icons";
 import dayjs from "dayjs";
 import api, { errorMessage } from "../api";
@@ -28,6 +28,46 @@ const COUNT_TILES = [
   { key: "visitors", label: "Visitors", icon: <UserOutlined />, tint: "#fef3c7", color: "#b45309" },
   { key: "passes", label: "Passes", icon: <IdcardOutlined />, tint: "#fce7f3", color: "#be185d" },
 ];
+
+// Visitors who check out themselves rate the VizyGate check-in; only the VizyGate team sees it. On unless switched off.
+const VisitFeedbackCard = ({ company }) => {
+  const { message } = App.useApp();
+  const [enabled, setEnabled] = useState(company.visitFeedback !== "off");
+  const [busy, setBusy] = useState(false);
+
+  const change = async (on) => {
+    setBusy(true);
+    try {
+      const res = await api.setCompanyVisitFeedback(company._id, on);
+      setEnabled(res.enabled);
+      message.success(res.enabled ? "Visitors of this company will be asked to rate" : "Visitors of this company are no longer asked");
+    } catch (err) {
+      message.error(errorMessage(err));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Card
+      className="panel"
+      title="Visitor feedback"
+      style={{ marginBottom: 16 }}
+      extra={<Link to={`/visit-feedback?companyId=${company._id}`}>See ratings</Link>}
+    >
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+        <div>
+          <b>Ask visitors to rate the check-in</b>
+          <div className="muted" style={{ fontSize: 13 }}>
+            When visitors check out themselves on their phone, they rate how easy VizyGate was (not asked when the
+            guard checks them out). Only the VizyGate team sees it, not this company.
+          </div>
+        </div>
+        <Switch checked={enabled} loading={busy} onChange={change} checkedChildren="On" unCheckedChildren="Off" />
+      </div>
+    </Card>
+  );
+};
 
 const CompanyDetail = () => {
   const { id } = useParams();
@@ -158,6 +198,8 @@ const CompanyDetail = () => {
         </Col>
 
         <Col xs={24} lg={10}>
+          <VisitFeedbackCard key={company._id} company={company} />
+
           <Card className="panel" title="Company admins" style={{ marginBottom: 16 }}>
             <List
               dataSource={admins}
