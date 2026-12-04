@@ -31,7 +31,7 @@ const theme = {
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    <BrowserRouter basename="/eGate-admin">
+    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/+$/, "") || "/"}>
       <ConfigProvider theme={theme}>
         <AntApp>
           <AuthProvider>

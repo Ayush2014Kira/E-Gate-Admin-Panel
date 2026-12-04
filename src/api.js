@@ -38,7 +38,12 @@ const SECRET = import.meta.env.VITE_SECRETKEY;
 const encrypt = (value) => CryptoJS.AES.encrypt(JSON.stringify(value ?? {}), SECRET).toString();
 const decrypt = (cipher) => JSON.parse(CryptoJS.AES.decrypt(cipher, SECRET).toString(CryptoJS.enc.Utf8));
 
-const http = axios.create({ baseURL: apiUrl, headers: { "Content-Type": "application/json" } });
+// X-Requested-With: the panel shares its site with the VMS dashboard, so the browser sends the dashboard's
+// login cookies here too, and the backend's CSRF check then wants this header on every changing request.
+const http = axios.create({
+  baseURL: apiUrl,
+  headers: { "Content-Type": "application/json", "X-Requested-With": "XMLHttpRequest" },
+});
 
 http.interceptors.request.use((config) => {
   const token = getToken();
