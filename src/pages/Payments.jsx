@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Alert, App, Button, Card, Segmented, Table, Tag, Tooltip } from "antd";
 import api, { errorMessage, invoiceHref } from "../api";
@@ -27,15 +27,20 @@ const Payments = () => {
   const [error, setError] = useState(null);
   const [busyId, setBusyId] = useState(null);
 
+  // Only the latest request fills the page: a slow answer for an earlier filter is dropped
+  const requestNo = useRef(0);
   const load = useCallback(() => {
+    const mine = ++requestNo.current;
     setRows(null);
     api
       .payments({ ...(status === "all" ? {} : { status }), ...(companyId ? { companyId } : {}) })
       .then((list) => {
+        if (mine !== requestNo.current) return;
         setRows(list);
         setError(null);
       })
       .catch((err) => {
+        if (mine !== requestNo.current) return;
         setRows([]);
         setError(errorMessage(err));
       });

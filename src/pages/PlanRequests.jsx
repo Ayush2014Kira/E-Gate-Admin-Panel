@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Alert, App, Button, Card, Input, Modal, Segmented, Space, Table, Tag } from "antd";
 import api, { errorMessage, refreshCounts } from "../api";
@@ -24,15 +24,20 @@ const PlanRequests = () => {
   const [reply, setReply] = useState("");
   const [busy, setBusy] = useState(false);
 
+  // Only the latest request fills the page: a slow answer for an earlier filter is dropped
+  const requestNo = useRef(0);
   const load = useCallback(() => {
+    const mine = ++requestNo.current;
     setRows(null);
     api
       .planRequests(status === "all" ? {} : { status })
       .then((list) => {
+        if (mine !== requestNo.current) return;
         setRows(list);
         setError(null);
       })
       .catch((err) => {
+        if (mine !== requestNo.current) return;
         setRows([]);
         setError(errorMessage(err));
       });

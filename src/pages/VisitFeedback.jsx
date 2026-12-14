@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Alert, App, Card, Col, DatePicker, Empty, Input, Rate, Row, Select, Switch, Table, Tag, Tooltip } from "antd";
 import { CommentOutlined, PercentageOutlined, StarFilled, WarningOutlined } from "@ant-design/icons";
@@ -42,12 +42,16 @@ const VisitFeedback = () => {
     setParams(next, { replace: true });
   };
 
+  // Only the latest request fills the page: a slow answer for an earlier filter is dropped
+  const requestNo = useRef(0);
   const load = useCallback(() => {
+    const mine = ++requestNo.current;
     setLoading(true);
     const query = Object.fromEntries(Object.entries({ companyId, rating, tag, from, to, search }).filter(([, v]) => v));
     api
       .visitFeedback(query)
       .then((res) => {
+        if (mine !== requestNo.current) return;
         setResult(res);
         setError(null);
         // Remember every company seen so the company picker keeps its options while one is picked
@@ -57,8 +61,8 @@ const VisitFeedback = () => {
           return [...map].map(([_id, companyName]) => ({ _id, companyName }));
         });
       })
-      .catch((err) => setError(errorMessage(err)))
-      .finally(() => setLoading(false));
+      .catch((err) => mine === requestNo.current && setError(errorMessage(err)))
+      .finally(() => mine === requestNo.current && setLoading(false));
   }, [companyId, rating, tag, from, to, search]);
   useEffect(load, [load]);
 

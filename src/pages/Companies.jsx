@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { Alert, Card, Input, Segmented, Select, Table } from "antd";
 import dayjs from "dayjs";
@@ -56,20 +56,24 @@ const Companies = () => {
     setParams(next, { replace: true });
   };
 
+  // Only the latest request fills the page: a slow answer for an earlier filter is dropped
+  const requestNo = useRef(0);
   const load = useCallback(async () => {
+    const mine = ++requestNo.current;
     setLoading(true);
     try {
       const [list, stats] = await Promise.all([
         api.companies({ status: status || undefined, plan: plan || undefined, search: search || undefined, page, limit: PAGE_SIZE }),
         api.stats(),
       ]);
+      if (mine !== requestNo.current) return;
       setData(list);
       setCounts(stats.companies);
       setError(null);
     } catch (err) {
-      setError(errorMessage(err));
+      if (mine === requestNo.current) setError(errorMessage(err));
     } finally {
-      setLoading(false);
+      if (mine === requestNo.current) setLoading(false);
     }
   }, [status, plan, search, page]);
 
@@ -166,7 +170,8 @@ const Companies = () => {
               size="large"
               options={filterOptions(counts)}
               value={status}
-              onChange={(value) => update({ status: value, page: "" })}
+              // A plan filter only lists approved companies, so another status tab drops it
+              onChange={(value) => update({ status: value, plan: value === "approved" ? plan : "", page: "" })}
             />
           </div>
           <Select
@@ -181,6 +186,8 @@ const Companies = () => {
             size="large"
             allowClear
             placeholder="Search company, admin, email or phone"
+            // key: the box follows the URL (Back, a Dashboard link) instead of keeping old text
+            key={search}
             defaultValue={search}
             onSearch={(value) => update({ search: value.trim(), page: "" })}
             style={{ width: 320, maxWidth: "100%" }}
