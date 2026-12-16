@@ -53,7 +53,7 @@ import api, { errorMessage } from "../api";
 // while you type). Save draft keeps the changes here; Publish makes them live.
 // Limits match E-Gate-Backend/src/utils/siteContent.js (the server cleans and cuts everything again).
 
-const VMS_URL = (import.meta.env.VITE_VMS_URL || `${window.location.origin}/eGate/`).trim();
+const VMS_URL = (import.meta.env.VITE_VMS_URL || `${window.location.origin}/`).trim();
 const PREVIEW_URL = `${VMS_URL}${VMS_URL.includes("?") ? "&" : "?"}preview=1`;
 const VMS_ORIGIN = (() => {
   try {
