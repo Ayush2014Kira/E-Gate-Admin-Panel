@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { Alert, Card, Input, Segmented, Select, Table } from "antd";
+import { Alert, Card, Input, Segmented, Select, Table, Tag } from "antd";
 import dayjs from "dayjs";
 import api, { errorMessage } from "../api";
 import CompanyCell from "../components/CompanyCell";
@@ -20,7 +20,7 @@ const PAGE_SIZE = 20;
 
 // Segmented options with the number of companies in each status.
 const filterOptions = (counts) =>
-  [["", "All", counts?.total], ...Object.entries(STATUS).map(([value, s]) => [value, s.label, counts?.[value]])].map(
+  [["", "All", counts?.total], ...Object.entries(STATUS).map(([value, s]) => [value, s.label, counts?.[value]]), ["deleted", "Deleted", undefined]].map(
     ([value, label, count]) => ({
       value,
       label: (
@@ -63,7 +63,10 @@ const Companies = () => {
     setLoading(true);
     try {
       const [list, stats] = await Promise.all([
-        api.companies({ status: status || undefined, plan: plan || undefined, search: search || undefined, page, limit: PAGE_SIZE }),
+        api.companies({
+          ...(status === "deleted" ? { deleted: "1" } : { status: status || undefined }),
+          plan: plan || undefined, search: search || undefined, page, limit: PAGE_SIZE,
+        }),
         api.stats(),
       ]);
       if (mine !== requestNo.current) return;
@@ -142,7 +145,8 @@ const Companies = () => {
     {
       title: "Status",
       dataIndex: "approvalStatus",
-      render: (value) => <StatusTag status={value} />,
+      render: (value, r) =>
+        r.isDeleted ? <Tag color="red">Deleted · data removed {dayjs(r.purgeAfter).format("D MMM YYYY")}</Tag> : <StatusTag status={value} />,
     },
     {
       title: "",
@@ -150,7 +154,7 @@ const Companies = () => {
       responsive: ["md"],
       // Stays in view on narrower screens instead of being pushed past the right edge
       fixed: "right",
-      render: (_, c) => <StatusActions company={c} size="small" onChanged={load} />,
+      render: (_, c) => (c.isDeleted ? null : <StatusActions company={c} size="small" onChanged={load} />),
     },
   ];
 

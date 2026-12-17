@@ -1,16 +1,15 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { App } from "antd";
-import api, { AUTH_EXPIRED_EVENT, getToken, setToken } from "./api";
+import api, { AUTH_EXPIRED_EVENT } from "./api";
 
 const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
   const { message } = App.useApp();
-  // undefined = still checking the saved token, null = logged out
-  const [admin, setAdmin] = useState(getToken() ? undefined : null);
+  // undefined = still asking the backend whether the login cookie is valid, null = logged out
+  const [admin, setAdmin] = useState(undefined);
 
   useEffect(() => {
-    if (!getToken()) return;
     api.me().then(setAdmin).catch(() => setAdmin(null));
   }, []);
 
@@ -24,13 +23,16 @@ export const AuthProvider = ({ children }) => {
   }, [message]);
 
   const login = useCallback(async (email, password) => {
-    const { token, admin: loggedIn } = await api.login(email, password);
-    setToken(token);
+    const { admin: loggedIn } = await api.login(email, password);
     setAdmin(loggedIn);
   }, []);
 
-  const logout = useCallback(() => {
-    setToken(null);
+  const logout = useCallback(async () => {
+    try {
+      await api.logout();
+    } catch {
+      // already logged out / server unreachable: the panel still forgets the admin
+    }
     setAdmin(null);
   }, []);
 

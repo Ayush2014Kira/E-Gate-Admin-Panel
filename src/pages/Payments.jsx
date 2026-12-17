@@ -12,6 +12,9 @@ const rupees = (paise) => `₹${(Number(paise || 0) / 100).toLocaleString("en-IN
 const monthsText = (n) => (n === 12 ? "1 year" : `${n} month${n === 1 ? "" : "s"}`);
 
 const statusOf = (p) => {
+  if (p.disputedAt) return { color: "volcano", label: "Disputed (chargeback)" };
+  if (p.refundedAmount >= p.amount && p.amount > 0) return { color: "purple", label: "Refunded" };
+  if (p.refundedAmount > 0) return { color: "purple", label: `Partly refunded (${rupees(p.refundedAmount)})` };
   if (p.status === "paid" && !p.applied) return { color: "red", label: "Paid, plan not applied" };
   if (p.status === "paid") return { color: "green", label: "Paid" };
   if (p.failReason) return { color: "orange", label: "Failed attempt" };

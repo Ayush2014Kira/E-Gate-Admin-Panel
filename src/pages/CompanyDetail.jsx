@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
-import { Alert, App, Breadcrumb, Card, Col, Descriptions, Empty, List, Result, Row, Skeleton, Switch, Tag, Timeline } from "antd";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { Alert, App, Breadcrumb, Button, Card, Col, Descriptions, Empty, Input, List, Modal, Result, Row, Skeleton, Switch, Tag, Timeline } from "antd";
 import { EnvironmentOutlined, IdcardOutlined, ShopOutlined, TeamOutlined, UserOutlined } from "@ant-design/icons";
 import dayjs from "dayjs";
 import api, { errorMessage } from "../api";
@@ -65,6 +65,81 @@ const VisitFeedbackCard = ({ company }) => {
         </div>
         <Switch checked={enabled} loading={busy} onChange={change} checkedChildren="On" unCheckedChildren="Off" />
       </div>
+    </Card>
+  );
+};
+
+// Danger zone: delete (typed company name to confirm) or, while the data is not removed yet, restore
+const DeleteCard = ({ company, onChanged }) => {
+  const { message } = App.useApp();
+  const navigate = useNavigate();
+  const [open, setOpen] = useState(false);
+  const [typed, setTyped] = useState("");
+  const [reason, setReason] = useState("");
+  const [busy, setBusy] = useState(false);
+  const matches = typed.trim().toLowerCase() === String(company.companyName || "").trim().toLowerCase();
+
+  const remove = async () => {
+    setBusy(true);
+    try {
+      const r = await api.deleteCompany(company._id, typed, reason);
+      message.success(`Deleted. Data will be removed on ${dayjs(r.purgeAfter).format("D MMM YYYY")}.`);
+      setOpen(false);
+      navigate("/companies?status=deleted");
+    } catch (err) {
+      message.error(errorMessage(err));
+    } finally {
+      setBusy(false);
+    }
+  };
+  const restore = async () => {
+    setBusy(true);
+    try {
+      await api.restoreCompany(company._id);
+      message.success("Company restored");
+      onChanged();
+    } catch (err) {
+      message.error(errorMessage(err));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  if (company.isDeleted) {
+    return (
+      <Card className="panel" title="Deleted" style={{ marginTop: 16, borderColor: "#fda29b" }}>
+        <p>
+          Deleted on {dayjs(company.deletedAt).format("D MMM YYYY")}. Nobody from this company can log in and its public pages are closed. All its
+          data (visitors, photos, documents, employees, logs) will be removed on <b>{dayjs(company.purgeAfter).format("D MMM YYYY")}</b>. GST invoices
+          and payments are kept.
+        </p>
+        <Button onClick={restore} loading={busy}>
+          Restore company
+        </Button>
+      </Card>
+    );
+  }
+  return (
+    <Card className="panel" title="Delete company" style={{ marginTop: 16 }}>
+      <p className="muted">
+        Stops every login and public page now. Visitors, photos, ID documents, employees and logs are removed after 30 days (GST invoices and payments
+        are kept). You can restore the company until then.
+      </p>
+      <Button danger onClick={() => { setTyped(""); setReason(""); setOpen(true); }}>
+        Delete company
+      </Button>
+      <Modal
+        open={open}
+        title={`Delete ${company.companyName}?`}
+        okText="Delete company"
+        okButtonProps={{ danger: true, disabled: !matches, loading: busy }}
+        onOk={remove}
+        onCancel={() => setOpen(false)}
+      >
+        <p>Type the company name to confirm:</p>
+        <Input value={typed} onChange={(e) => setTyped(e.target.value)} placeholder={company.companyName} autoFocus />
+        <Input.TextArea value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Reason (optional, e.g. asked by the customer)" rows={2} maxLength={300} style={{ marginTop: 12 }} />
+      </Modal>
     </Card>
   );
 };
@@ -147,7 +222,7 @@ const CompanyDetail = () => {
               </div>
             </div>
           </div>
-          <StatusActions company={company} onChanged={load} />
+          {!company.isDeleted && <StatusActions company={company} onChanged={load} />}
         </div>
         {note && (
           <div style={{ padding: "0 24px 20px" }}>
@@ -175,7 +250,7 @@ const CompanyDetail = () => {
       </Row>
 
       {/* key: a status change (approve starts the trial) reloads the plan */}
-      <SubscriptionCard key={`${company.approvalStatus}-${company.statusUpdatedAt}`} company={company} />
+      {!company.isDeleted && <SubscriptionCard key={`${company.approvalStatus}-${company.statusUpdatedAt}`} company={company} />}
 
       <Row gutter={[16, 16]}>
         <Col xs={24} lg={14}>
@@ -243,6 +318,8 @@ const CompanyDetail = () => {
           </Card>
         </Col>
       </Row>
+
+      <DeleteCard company={company} onChanged={load} />
     </>
   );
 };

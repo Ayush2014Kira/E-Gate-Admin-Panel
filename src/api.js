@@ -4,27 +4,14 @@ import CryptoJS from "crypto-js";
 export const apiUrl = import.meta.env.VITE_API;
 const imgUrl = (import.meta.env.VITE_IMG || "").replace(/\/+$/, "");
 
-const TOKEN_KEY = "egate-admin-token";
 export const AUTH_EXPIRED_EVENT = "admin:authExpired";
 // Fired after a company's status changes so the sidebar's pending badge reloads.
 export const COUNTS_CHANGED_EVENT = "admin:countsChanged";
 export const refreshCounts = () => window.dispatchEvent(new Event(COUNTS_CHANGED_EVENT));
 
-export const getToken = () => {
-  try {
-    return localStorage.getItem(TOKEN_KEY);
-  } catch {
-    return null;
-  }
-};
-export const setToken = (token) => {
-  try {
-    if (token) localStorage.setItem(TOKEN_KEY, token);
-    else localStorage.removeItem(TOKEN_KEY);
-  } catch {
-    // storage blocked: the login only lasts for this tab
-  }
-};
+// The login is an httpOnly cookie set by the backend (page scripts never see the token);
+// clear what older versions of the panel kept in localStorage.
+try { localStorage.removeItem("egate-admin-token"); } catch { /* storage blocked */ }
 
 // Invoice pages are served by the backend (signed link from the payment list)
 export const invoiceHref = (path) => (path ? `${imgUrl}${path}` : "");
@@ -42,12 +29,11 @@ const decrypt = (cipher) => JSON.parse(CryptoJS.AES.decrypt(cipher, SECRET).toSt
 // login cookies here too, and the backend's CSRF check then wants this header on every changing request.
 const http = axios.create({
   baseURL: apiUrl,
+  withCredentials: true, // sends the httpOnly login cookie
   headers: { "Content-Type": "application/json", "X-Requested-With": "XMLHttpRequest" },
 });
 
 http.interceptors.request.use((config) => {
-  const token = getToken();
-  if (token) config.headers.Authorization = `Bearer ${token}`;
   if (config.data !== undefined) config.data = { data: encrypt(config.data) };
   if (config.params && Object.keys(config.params).length) config.params = { data: encrypt(config.params) };
   return config;
@@ -58,10 +44,9 @@ http.interceptors.response.use((res) => {
   return res;
 });
 
-// 401 on anything but the login call = token expired or admin disabled: back to the login page.
+// 401 on anything but the login / first "who am I" call = login expired or admin disabled: back to the login page.
 http.interceptors.response.use(undefined, (error) => {
-  if (error.response?.status === 401 && !error.config?.url?.endsWith("/login")) {
-    setToken(null);
+  if (error.response?.status === 401 && !error.config?.url?.endsWith("/login") && !error.config?.silent401) {
     window.dispatchEvent(new CustomEvent(AUTH_EXPIRED_EVENT, { detail: error.response.data?.Message }));
   }
   throw error;
@@ -75,7 +60,8 @@ export const errorMessage = (error) =>
 
 const api = {
   login: (email, password) => http.post("/login", { email, password }).then(data),
-  me: () => http.get("/me").then(data),
+  me: () => http.get("/me", { silent401: true }).then(data),
+  logout: () => http.post("/logout", {}).then(data),
   changePassword: (currentPassword, newPassword) =>
     http.post("/changePassword", { currentPassword, newPassword }).then(data),
 
@@ -83,6 +69,9 @@ const api = {
   companies: (params) => http.get("/companies", { params }).then(data),
   company: (id) => http.get(`/companies/${id}`).then(data),
   // plan: { planId, months } when approving (else the company starts on the free trial)
+  // Delete: the admin types the company's name; data is removed 30 days later (restore until then)
+  deleteCompany: (id, confirmName, reason) => http.post(`/companies/${id}/delete`, { confirmName, reason }).then(data),
+  restoreCompany: (id) => http.post(`/companies/${id}/restore`, {}).then(data),
   setCompanyStatus: (id, status, reason, plan) => http.post(`/companies/${id}/status`, { status, reason, plan }).then(data),
   subscription: (id) => http.get(`/companies/${id}/subscription`).then(data),
   // body: { action: "assign" | "extend" | "cancel", planId, months | endDate, startDate, payment, note, graceDays }
