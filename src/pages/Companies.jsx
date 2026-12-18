@@ -27,7 +27,7 @@ const filterOptions = (counts) =>
         <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontWeight: 600 }}>
           {label}
           {count !== undefined && (
-            <span style={{ fontSize: 11, lineHeight: "18px", padding: "0 7px", borderRadius: 999, background: "#e3ebf3", color: "#3b4b5c" }}>
+            <span style={{ fontSize: 11, lineHeight: "18px", padding: "0 7px", borderRadius: 999, background: "#e6edf3", color: "#3f5468" }}>
               {count}
             </span>
           )}

@@ -14,14 +14,14 @@ import { PlanModal } from "./plan";
 
 // color = text / dot, bg = soft background, bar = solid colour for charts
 export const STATUS = {
-  pending: { label: "Pending", color: "#b45309", bg: "#fef3c7", bar: "#f59e0b", icon: <ClockCircleOutlined /> },
-  approved: { label: "Approved", color: "#15803d", bg: "#dcfce7", bar: "#22c55e", icon: <CheckCircleOutlined /> },
-  rejected: { label: "Rejected", color: "#b91c1c", bg: "#fee2e2", bar: "#ef4444", icon: <CloseCircleOutlined /> },
+  pending: { label: "Pending", color: "#b25a06", bg: "#fef6e7", bar: "#f59e0b", icon: <ClockCircleOutlined /> },
+  approved: { label: "Approved", color: "#12804a", bg: "#e9f7ef", bar: "#22c55e", icon: <CheckCircleOutlined /> },
+  rejected: { label: "Rejected", color: "#b42318", bg: "#fdeeec", bar: "#e04a3f", icon: <CloseCircleOutlined /> },
   suspended: { label: "Suspended", color: "#9a3412", bg: "#ffedd5", bar: "#fb923c", icon: <PauseCircleOutlined /> },
 };
 
 export const StatusTag = ({ status }) => {
-  const info = STATUS[status] || { label: status || "Unknown", color: "#5b6b7d", bg: "#eef3f8" };
+  const info = STATUS[status] || { label: status || "Unknown", color: "#52677c", bg: "#e6edf3" };
   return (
     <span className={`status-pill ${status}`} style={{ color: info.color, background: info.bg }}>
       {info.label}

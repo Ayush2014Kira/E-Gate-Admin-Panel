@@ -100,6 +100,7 @@ const AppLayout = () => {
     <Layout style={{ minHeight: "100vh" }}>
       <Sider
         className="app-sider"
+        theme="light"
         width={248}
         collapsedWidth={0}
         collapsed={isMobile ? collapsed : false}
@@ -110,13 +111,13 @@ const AppLayout = () => {
             : { position: "sticky", top: 0, height: "100vh" }
         }
       >
-        <img src={`${import.meta.env.BASE_URL}egate-logo-white.svg`} alt="VizyGate" className="sider-logo" />
+        <img src={`${import.meta.env.BASE_URL}egate-logo.svg`} alt="VizyGate" className="sider-logo" />
         <div className="sider-section">MANAGE</div>
-        <Menu theme="dark" mode="inline" selectedKeys={selected ? [selected] : []} items={nav} onClick={go} />
+        <Menu theme="light" mode="inline" selectedKeys={selected ? [selected] : []} items={nav} onClick={go} />
         <div className="sider-footer">
-          <Avatar style={{ background: "linear-gradient(135deg, #0891b2, #0e7490)", flexShrink: 0 }}>{initial}</Avatar>
+          <Avatar style={{ background: "linear-gradient(135deg, #0e88b0, #14b8a6)", flexShrink: 0 }}>{initial}</Avatar>
           <div className="who">
-            <div style={{ fontWeight: 700 }}>{admin.name || "Admin"}</div>
+            <div style={{ fontWeight: 600 }}>{admin.name || "Admin"}</div>
             <div className="email">{admin.email}</div>
           </div>
           <Tooltip title="Log out">
@@ -133,7 +134,7 @@ const AppLayout = () => {
       {isMobile && !collapsed && (
         <div
           onClick={() => setCollapsed(true)}
-          style={{ position: "fixed", inset: 0, background: "rgba(0, 20, 35, 0.45)", zIndex: 10 }}
+          style={{ position: "fixed", inset: 0, background: "rgba(10, 13, 20, 0.45)", backdropFilter: "blur(2px)", zIndex: 10 }}
         />
       )}
       <Layout>
@@ -145,7 +146,7 @@ const AppLayout = () => {
           )}
           <Dropdown menu={accountMenu} trigger={["click"]}>
             <Button type="text" style={{ display: "flex", alignItems: "center", gap: 8, height: 40 }}>
-              <Avatar size="small" style={{ background: "linear-gradient(135deg, #0891b2, #0e7490)" }}>
+              <Avatar size="small" style={{ background: "linear-gradient(135deg, #0e88b0, #14b8a6)" }}>
                 {initial}
               </Avatar>
               {!isMobile && <span>{admin.name || admin.email}</span>}

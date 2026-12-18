@@ -31,11 +31,11 @@ const Login = () => {
     <ConfigProvider
       theme={{
         token: {
-          colorPrimary: "#0891b2",
+          colorPrimary: "#0b6e99",
           borderRadius: 8,
           controlHeight: 42,
           fontSize: 14,
-          fontFamily: "Poppins, sans-serif",
+          fontFamily: "Geist, sans-serif",
         },
       }}
     >

@@ -1,0 +1,207 @@
+/* ==========================================================================
+   VizyGate design tokens
+   One source for colour, type, spacing, radius, shadow and motion.
+   Components use these variables; the antd theme (src/styles/antdTheme.js)
+   mirrors the same values for antd's own components.
+   ========================================================================== */
+
+:root {
+  /* ---- Typography ---- */
+  --vg-font: "Geist", "VizyGate Indic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --vg-font-serif: "Geist", "VizyGate Indic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; /* headings: Geist too (one font across the app) */
+  --vg-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; /* system mono */
+
+  --vg-text-xs: 12px;   /* captions, table meta */
+  --vg-text-sm: 13px;   /* secondary text, labels */
+  --vg-text-base: 14px; /* body, inputs, table cells */
+  --vg-text-md: 15px;
+  --vg-text-lg: 16px;   /* card titles */
+  --vg-text-xl: 18px;   /* section titles */
+  --vg-text-2xl: 22px;  /* page titles */
+  --vg-text-3xl: 28px;  /* KPI values */
+  --vg-text-4xl: 36px;  /* marketing */
+
+  --vg-leading-tight: 1.25;
+  --vg-leading-snug: 1.4;
+  --vg-leading-normal: 1.55;
+
+  --vg-weight-regular: 400;
+  --vg-weight-medium: 500;
+  --vg-weight-semibold: 600;
+  --vg-weight-bold: 700;
+
+  /* ---- Brand: Navy (primary), same palette as the landing page ---- */
+  --vg-primary-50: #eff7fb;
+  --vg-primary-100: #e1f1f8;
+  --vg-primary-200: #bfe3ef;
+  --vg-primary-300: #7cc8de;
+  --vg-primary-400: #22a6c7;
+  --vg-primary-500: #0e88b0;
+  --vg-primary-600: #0b6e99;
+  --vg-primary-700: #095a7e;
+  --vg-primary-800: #083f5c;
+  --vg-primary-900: #0a2338;
+
+  --vg-primary: var(--vg-primary-600);
+  --vg-primary-hover: var(--vg-primary-700);
+  --vg-primary-active: var(--vg-primary-800);
+  --vg-primary-subtle: var(--vg-primary-50);
+  --vg-primary-subtle-hover: var(--vg-primary-100);
+  --vg-primary-border: var(--vg-primary-200);
+  --vg-on-primary: #ffffff;
+
+  /* ---- Accent: Teal, used for highlights and 2nd chart series ---- */
+  --vg-accent: #14b8a6;
+  --vg-accent-subtle: #ddf5f2;
+  --vg-accent-strong: #0f766e;
+
+  /* ---- Secondary: Ink (navigation, strong surfaces) ---- */
+  --vg-ink: #0b2a42;
+  --vg-ink-2: #0d3350;
+
+  /* ---- Neutrals ---- */
+  --vg-gray-0: #ffffff;
+  --vg-gray-25: #f9fbfd;
+  --vg-gray-50: #f4f7fa;
+  --vg-gray-100: #e6edf3;
+  --vg-gray-150: #dbe4ec;
+  --vg-gray-200: #ccd8e2;
+  --vg-gray-300: #a8b8c6;
+  --vg-gray-400: #7d8fa1;
+  --vg-gray-500: #5b6f83;
+  --vg-gray-600: #3f5468;
+  --vg-gray-700: #2a3d50;
+  --vg-gray-800: #0a2236;
+  --vg-gray-900: #0b2a42;
+
+  /* ---- Surfaces ---- */
+  --vg-bg: #f3f7fa;            /* app canvas */
+  --vg-bg-subtle: #edf3f8;     /* table heads, wells, hover rows */
+  --vg-surface: #ffffff;       /* cards, panels, modals */
+  --vg-surface-2: #f9fbfd;     /* nested panels */
+  --vg-overlay: rgba(11, 42, 66, 0.45);
+
+  --vg-border: #dde6ee;        /* default hairline */
+  --vg-border-strong: #c9d6e1; /* inputs, dividers that must read */
+  --vg-border-subtle: #e9eff4;
+
+  /* ---- Text ---- */
+  --vg-text: #0b2a42;          /* primary */
+  --vg-text-2: #2f4559;        /* body / strong secondary */
+  --vg-text-3: #52677c;        /* secondary (AA on white) */
+  --vg-text-4: #7d8fa1;        /* placeholder, disabled, meta */
+  --vg-text-inverse: #ffffff;
+  --vg-link: var(--vg-primary);
+
+  /* ---- Status ---- */
+  --vg-success: #12804a;
+  --vg-success-bg: #e9f7ef;
+  --vg-success-border: #bfe6cf;
+  --vg-warning: #b25a06;
+  --vg-warning-bg: #fef6e7;
+  --vg-warning-border: #f7dcab;
+  --vg-danger: #d1352b;
+  --vg-danger-bg: #fdeeec;
+  --vg-danger-border: #f6cbc6;
+  --vg-info: var(--vg-primary);
+  --vg-info-bg: var(--vg-primary-50);
+  --vg-info-border: var(--vg-primary-200);
+
+  /* ---- Interaction ---- */
+  --vg-hover: rgba(11, 42, 66, 0.04);
+  --vg-active: rgba(11, 42, 66, 0.07);
+  --vg-selected: var(--vg-primary-50);
+  --vg-disabled-bg: #eef2f6;
+  --vg-disabled-text: #a0aebb;
+  --vg-focus-ring: 0 0 0 3px rgba(20, 184, 166, 0.3);
+
+  /* ---- Sidebar ---- */
+  /* Sidebar: white panel on the cream page (like the white ticket on the landing page),
+     navy text, the open page in solid navy, teal only as the small accent */
+  --vg-sidebar-bg: #ffffff;
+  --vg-sidebar-gradient: none;
+  --vg-sidebar-bg-2: #f2f8fb;
+  --vg-sidebar-border: #dde6ee;
+  --vg-sidebar-text: #2f4559;
+  --vg-sidebar-text-strong: #0b2a42;
+  --vg-sidebar-muted: #7a93a8; /* section labels */
+  --vg-sidebar-icon: #647b90;
+  --vg-sidebar-hover: #edf3f8;
+  --vg-sidebar-active: #0b2a42; /* open page */
+  --vg-sidebar-active-text: #ffffff;
+  --vg-sidebar-indicator: #14b8a6;
+  --vg-sidebar-width: 256px;
+  --vg-sidebar-collapsed: 72px;
+  --vg-header-height: 60px;
+
+  /* ---- Charts (colour-blind-safe order) ---- */
+  --vg-chart-1: #0b6e99;
+  --vg-chart-2: #14b8a6;
+  --vg-chart-3: #5f8a5a;
+  --vg-chart-4: #b4485d;
+  --vg-chart-5: #5b6b8c;
+
+  /* ---- Spacing (4px grid) ---- */
+  --vg-space-0: 0;
+  --vg-space-1: 4px;
+  --vg-space-2: 8px;
+  --vg-space-3: 12px;
+  --vg-space-4: 16px;
+  --vg-space-5: 20px;
+  --vg-space-6: 24px;
+  --vg-space-8: 32px;
+  --vg-space-10: 40px;
+  --vg-space-12: 48px;
+  --vg-space-16: 64px;
+  --vg-page-x: 32px;           /* page side padding (desktop) */
+  --vg-page-y: 28px;
+
+  /* ---- Radius ---- */
+  --vg-radius-xs: 4px;
+  --vg-radius-sm: 6px;
+  --vg-radius-md: 8px;   /* buttons, inputs */
+  --vg-radius-lg: 12px;  /* cards */
+  --vg-radius-xl: 16px;  /* modals, hero panels */
+  --vg-radius-full: 999px;
+
+  /* ---- Shadows ---- */
+  --vg-shadow-xs: 0 1px 2px rgba(11, 42, 66, 0.05);
+  --vg-shadow-sm: 0 1px 3px rgba(11, 42, 66, 0.07), 0 1px 2px rgba(11, 42, 66, 0.04);
+  --vg-shadow-md: 0 6px 16px -4px rgba(11, 42, 66, 0.09), 0 2px 4px -2px rgba(11, 42, 66, 0.05);
+  --vg-shadow-lg: 0 16px 40px -12px rgba(11, 42, 66, 0.2), 0 4px 10px -4px rgba(11, 42, 66, 0.06);
+  --vg-shadow-xl: 0 28px 64px -16px rgba(11, 42, 66, 0.28);
+
+  /* ---- Motion ---- */
+  --vg-ease: cubic-bezier(0.2, 0, 0, 1);
+  --vg-duration-fast: 120ms;
+  --vg-duration: 180ms;
+  --vg-duration-slow: 260ms;
+
+  /* ---- Layers ---- */
+  --vg-z-header: 90;
+  --vg-z-sidebar: 100;
+  --vg-z-drawer: 1000;
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --vg-page-x: 24px;
+    --vg-page-y: 22px;
+  }
+}
+
+@media (max-width: 639px) {
+  :root {
+    --vg-page-x: 16px;
+    --vg-page-y: 16px;
+    --vg-header-height: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --vg-duration-fast: 0ms;
+    --vg-duration: 0ms;
+    --vg-duration-slow: 0ms;
+  }
+}

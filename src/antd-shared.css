@@ -1,0 +1,253 @@
+/* ==========================================================================
+   Shared antd look: buttons, popups (modals, drawers, menus), tables, tags.
+   The SAME file is used by the VMS app (src/styles/antd-shared.css) and the
+   Admin Panel (src/antd-shared.css) so both look alike. Change one, copy it
+   to the other. Uses the --vg-* tokens from tokens.css.
+   ========================================================================== */
+
+/* ---------- Buttons ---------- */
+.ant-btn {
+  letter-spacing: -0.005em;
+  font-weight: var(--vg-weight-medium);
+  box-shadow: none;
+}
+.ant-btn.ant-btn-primary:not(:disabled):not(.ant-btn-dangerous) {
+  background: var(--vg-primary);
+  box-shadow: 0 1px 2px rgba(11, 42, 66, 0.14);
+}
+.ant-btn.ant-btn-primary:not(:disabled):not(.ant-btn-dangerous):hover {
+  background: var(--vg-primary-hover);
+}
+.ant-btn.ant-btn-primary:not(:disabled):not(.ant-btn-dangerous):active {
+  background: var(--vg-primary-active);
+}
+.ant-btn.ant-btn-default:not(:disabled):not(.ant-btn-dangerous) {
+  border-color: var(--vg-border-strong);
+  color: var(--vg-text-2);
+}
+.ant-btn.ant-btn-default:not(:disabled):not(.ant-btn-dangerous):hover {
+  border-color: var(--vg-primary-300);
+  color: var(--vg-primary);
+  background: var(--vg-primary-50);
+}
+
+/* ---------- Cards ---------- */
+.ant-card {
+  border-color: var(--vg-border);
+  box-shadow: var(--vg-shadow-xs);
+}
+.ant-card .ant-card-head {
+  border-bottom-color: var(--vg-border-subtle);
+}
+.ant-card .ant-card-head-title {
+  font-weight: var(--vg-weight-semibold);
+}
+
+/* ---------- Popups: modals ---------- */
+.ant-modal .ant-modal-content {
+  padding: 0;
+  border-radius: var(--vg-radius-xl);
+  box-shadow: var(--vg-shadow-xl);
+  overflow: hidden;
+}
+.ant-modal .ant-modal-header {
+  margin: 0;
+  padding: 18px 24px 14px;
+  border-bottom: 1px solid var(--vg-border-subtle);
+}
+.ant-modal .ant-modal-title {
+  font-family: var(--vg-font-serif);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--vg-text);
+}
+.ant-modal .ant-modal-body {
+  padding: 20px 24px;
+}
+.ant-modal .ant-modal-footer {
+  margin: 0;
+  padding: 14px 24px;
+  border-top: 1px solid var(--vg-border-subtle);
+  background: var(--vg-surface-2);
+}
+.ant-modal .ant-modal-close {
+  top: 14px;
+  inset-inline-end: 16px;
+  border-radius: var(--vg-radius-md);
+}
+/* Modals without a header keep their own padding */
+.ant-modal .ant-modal-content > .ant-modal-body:first-child,
+.ant-modal .ant-modal-close + .ant-modal-body {
+  padding-top: 24px;
+}
+/* Popups never touch the top or bottom of the screen: a popup is at most the screen height
+   minus 24px on each side, and long content scrolls inside it (title and close stay put). */
+.ant-modal-wrap:not(.ant-modal-centered) .ant-modal {
+  top: min(100px, 8vh);
+}
+.ant-modal .ant-modal-content {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - min(100px, 8vh) - 24px);
+  max-height: calc(100dvh - min(100px, 8vh) - 24px);
+}
+.ant-modal-centered .ant-modal .ant-modal-content {
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
+}
+.ant-modal .ant-modal-header,
+.ant-modal .ant-modal-footer {
+  flex-shrink: 0;
+}
+.ant-modal .ant-modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* Confirm dialogs (Modal.confirm) keep antd's compact layout */
+.ant-modal-confirm .ant-modal-content {
+  padding: 22px 24px 18px;
+}
+.ant-modal-confirm .ant-modal-confirm-title {
+  font-family: var(--vg-font-serif);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.ant-modal-mask {
+  background: var(--vg-overlay) !important;
+  backdrop-filter: blur(2px);
+}
+
+/* ---------- Popups: drawers, popovers, menus ---------- */
+.ant-drawer .ant-drawer-header {
+  padding: 16px 24px;
+  border-bottom-color: var(--vg-border-subtle);
+}
+.ant-drawer .ant-drawer-title {
+  font-family: var(--vg-font-serif);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.ant-drawer .ant-drawer-footer {
+  border-top-color: var(--vg-border-subtle);
+  background: var(--vg-surface-2);
+}
+.ant-dropdown .ant-dropdown-menu,
+.ant-select-dropdown,
+.ant-picker-dropdown .ant-picker-panel-container,
+.ant-popover .ant-popover-inner {
+  border: 1px solid var(--vg-border);
+  box-shadow: var(--vg-shadow-lg) !important;
+}
+.ant-popover .ant-popover-inner {
+  border-radius: var(--vg-radius-lg);
+}
+.ant-dropdown .ant-dropdown-menu {
+  padding: 6px;
+  border-radius: var(--vg-radius-lg);
+}
+.ant-dropdown .ant-dropdown-menu .ant-dropdown-menu-item {
+  border-radius: var(--vg-radius-sm);
+}
+.ant-select-dropdown {
+  padding: 6px;
+  border-radius: var(--vg-radius-lg);
+}
+.ant-tooltip-inner {
+  font-size: var(--vg-text-sm);
+  border-radius: var(--vg-radius-md);
+}
+
+/* ---------- Tables (every antd Table, both apps) ---------- */
+.ant-table-wrapper .ant-table {
+  border-radius: var(--vg-radius-lg);
+}
+.ant-table-wrapper .ant-table-container {
+  border-color: var(--vg-border);
+}
+.ant-table-wrapper .ant-table-thead > tr > th,
+.ant-table-wrapper .ant-table-thead > tr > td {
+  background: #eff5f9;
+  color: var(--vg-text-3);
+  font-size: 11.5px;
+  font-weight: var(--vg-weight-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--vg-border);
+}
+.ant-table-wrapper .ant-table-thead > tr > th::before {
+  display: none; /* no column separators */
+}
+.ant-table-wrapper .ant-table-tbody > tr > td {
+  color: var(--vg-text-2);
+  border-bottom-color: var(--vg-border-subtle);
+}
+/* light zebra stripes: easier to follow a row across */
+.ant-table-wrapper .ant-table-tbody > tr:nth-child(even):not(.ant-table-measure-row) > td {
+  background: #f9fbfd;
+}
+.ant-table-wrapper .ant-table-tbody > tr.ant-table-row:hover > td,
+.ant-table-wrapper .ant-table-tbody > tr.ant-table-row:hover > td.ant-table-cell-fix-left,
+.ant-table-wrapper .ant-table-tbody > tr.ant-table-row:hover > td.ant-table-cell-fix-right {
+  background: #e6f2f8;
+}
+.ant-table-wrapper .ant-table-tbody > tr.is-clickable {
+  cursor: pointer;
+}
+.ant-table-wrapper .ant-table-column-sorter,
+.ant-table-wrapper .ant-table-filter-trigger {
+  color: var(--vg-text-4);
+}
+.ant-table-wrapper .ant-table-filter-trigger.active,
+.ant-table-wrapper .ant-table-column-sorter-up.active,
+.ant-table-wrapper .ant-table-column-sorter-down.active {
+  color: var(--vg-primary);
+}
+.ant-table-wrapper .ant-pagination {
+  margin: 12px 16px !important;
+}
+
+/* ---------- Misc ---------- */
+.ant-tag {
+  border-radius: var(--vg-radius-sm);
+  font-weight: var(--vg-weight-medium);
+}
+.ant-message-notice-content,
+.ant-notification-notice {
+  border: 1px solid var(--vg-border);
+  border-radius: var(--vg-radius-lg) !important;
+  box-shadow: var(--vg-shadow-lg) !important;
+}
+.ant-tabs-top > .ant-tabs-nav::before {
+  border-bottom-color: var(--vg-border);
+}
+.ant-tabs-tab-btn {
+  font-weight: var(--vg-weight-medium);
+}
+.ant-form-item-label > label {
+  font-weight: var(--vg-weight-medium);
+}
+.ant-form-item-explain-error {
+  font-size: var(--vg-text-xs);
+  margin-top: 4px;
+}
+.ant-segmented {
+  font-weight: var(--vg-weight-medium);
+}
+.ant-segmented .ant-segmented-item-selected {
+  box-shadow: var(--vg-shadow-sm);
+}
+.ant-pagination .ant-pagination-item-active {
+  border-color: var(--vg-primary-200);
+}
+.ant-pagination .ant-pagination-item-active a {
+  color: var(--vg-primary);
+}
+.ant-empty-description {
+  color: var(--vg-text-3);
+}

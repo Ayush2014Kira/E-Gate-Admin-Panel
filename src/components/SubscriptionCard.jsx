@@ -17,7 +17,7 @@ const STATUS_LABEL = { trial: "Trial", active: "Active", replaced: "Replaced", c
 // A trial / active period whose end date has passed is over, whatever its stored status says
 const periodStatus = (s) => (["trial", "active"].includes(s.status) && s.endAt && new Date(s.endAt) < new Date() ? "ended" : s.status);
 
-const usageColor = (pct) => (pct >= 100 ? "#dc2626" : pct >= 80 ? "#f59e0b" : "#0891b2");
+const usageColor = (pct) => (pct >= 100 ? "#d1352b" : pct >= 80 ? "#f59e0b" : "#0b6e99");
 
 // Company detail: the plan now, usage against its limits, buttons to change it, and every period so far
 const SubscriptionCard = ({ company }) => {

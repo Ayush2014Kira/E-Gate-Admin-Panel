@@ -94,18 +94,18 @@ const VisitFeedback = () => {
       label: "Average rating",
       value: summary.avgRating != null ? `${summary.avgRating} / 5` : "—",
       icon: <StarFilled />,
-      tint: "#fef3c7",
-      color: "#b45309",
+      tint: "#fef6e7",
+      color: "#b25a06",
     },
-    { label: `Ratings (of ${summary.asked} asked)`, value: summary.given, icon: <CommentOutlined />, tint: "#e0f2fe", color: "#0369a1" },
+    { label: `Ratings (of ${summary.asked} asked)`, value: summary.given, icon: <CommentOutlined />, tint: "#eff7fb", color: "#095a7e" },
     {
       label: "Response rate",
       value: summary.responseRate != null ? `${summary.responseRate}%` : "—",
       icon: <PercentageOutlined />,
-      tint: "#dcfce7",
-      color: "#15803d",
+      tint: "#e9f7ef",
+      color: "#12804a",
     },
-    { label: "Low ratings (1–2)", value: summary.low, icon: <WarningOutlined />, tint: "#fee2e2", color: "#b91c1c" },
+    { label: "Low ratings (1–2)", value: summary.low, icon: <WarningOutlined />, tint: "#fdeeec", color: "#b42318" },
   ];
 
   const companyOptions = [
@@ -136,7 +136,7 @@ const VisitFeedback = () => {
       dataIndex: "low",
       width: 70,
       align: "right",
-      render: (v) => (v ? <span style={{ color: "#b91c1c", fontWeight: 600 }}>{v}</span> : 0),
+      render: (v) => (v ? <span style={{ color: "#b42318", fontWeight: 600 }}>{v}</span> : 0),
     },
     {
       title: (
@@ -164,7 +164,7 @@ const VisitFeedback = () => {
       title: "Rating",
       dataIndex: "rating",
       width: 140,
-      render: (v) => <Rate disabled value={v} style={{ fontSize: 14, color: v <= 2 ? "#ef4444" : undefined }} />,
+      render: (v) => <Rate disabled value={v} style={{ fontSize: 14, color: v <= 2 ? "#e04a3f" : undefined }} />,
     },
     {
       title: "Feedback",
@@ -290,7 +290,7 @@ const VisitFeedback = () => {
                       <span className="vf-bar__track">
                         <span
                           className="vf-bar__fill"
-                          style={{ width: `${(count / maxDist) * 100}%`, background: n <= 2 ? "#ef4444" : n === 3 ? "#f59e0b" : "#0891b2" }}
+                          style={{ width: `${(count / maxDist) * 100}%`, background: n <= 2 ? "#e04a3f" : n === 3 ? "#f59e0b" : "#0b6e99" }}
                         />
                       </span>
                       <span className="vf-bar__count">{count}</span>

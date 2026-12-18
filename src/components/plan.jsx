@@ -5,11 +5,11 @@ import api, { errorMessage, refreshCounts } from "../api";
 
 // Where a company's plan stands. color = text / dot, bg = soft background (same look as STATUS).
 export const PLAN_STATE = {
-  trial: { label: "Trial", color: "#6d28d9", bg: "#ede9fe" },
-  active: { label: "Active", color: "#15803d", bg: "#dcfce7" },
-  grace: { label: "Grace", color: "#b45309", bg: "#fef3c7" },
-  expired: { label: "Expired", color: "#b91c1c", bg: "#fee2e2" },
-  none: { label: "No plan", color: "#5b6b7d", bg: "#eef3f8" },
+  trial: { label: "Trial", color: "#9c3a4f", bg: "#f8e4e7" },
+  active: { label: "Active", color: "#12804a", bg: "#e9f7ef" },
+  grace: { label: "Grace", color: "#b25a06", bg: "#fef6e7" },
+  expired: { label: "Expired", color: "#b42318", bg: "#fdeeec" },
+  none: { label: "No plan", color: "#52677c", bg: "#e6edf3" },
 };
 
 export const PlanStateTag = ({ state }) => {
@@ -29,7 +29,7 @@ export const EndsIn = ({ plan }) => {
   const d = plan.daysLeft;
   const text = d > 1 ? `in ${d} days` : d === 1 ? "tomorrow" : d === 0 ? "today" : `${-d} day${d === -1 ? "" : "s"} ago`;
   const ended = d < 0 || plan.state === "expired" || plan.state === "grace";
-  const color = ended ? "#b91c1c" : d <= 7 ? "#b45309" : undefined;
+  const color = ended ? "#b42318" : d <= 7 ? "#b25a06" : undefined;
   return (
     <span title={formatDay(plan.endsAt)} style={{ color, fontWeight: color ? 600 : undefined }}>
       {text}

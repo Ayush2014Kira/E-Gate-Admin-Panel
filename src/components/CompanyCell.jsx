@@ -13,7 +13,7 @@ export const CompanyLogo = ({ company, size = 40 }) => {
     height: size,
     flexShrink: 0,
     borderRadius: 8,
-    border: "1px solid #d5dee8",
+    border: "1px solid #dde6ee",
     display: "grid",
     placeItems: "center",
     overflow: "hidden",
@@ -21,7 +21,7 @@ export const CompanyLogo = ({ company, size = 40 }) => {
 
   if (!src || failed) {
     return (
-      <div style={{ ...box, background: "#e6f0f8", color: "#0c4a6e", fontWeight: 600, fontSize: size * 0.4 }}>
+      <div style={{ ...box, background: "#e6f0f8", color: "#0b2a42", fontWeight: 600, fontSize: size * 0.4 }}>
         {(company.companyName || "?").charAt(0).toUpperCase()}
       </div>
     );

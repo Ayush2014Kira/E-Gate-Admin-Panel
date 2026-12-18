@@ -23,9 +23,9 @@ const STATUS_NOTE = {
 };
 
 const COUNT_TILES = [
-  { key: "offices", label: "Offices", icon: <ShopOutlined />, tint: "#e0f2fe", color: "#0369a1" },
-  { key: "users", label: "Users", icon: <TeamOutlined />, tint: "#ede9fe", color: "#6d28d9" },
-  { key: "visitors", label: "Visitors", icon: <UserOutlined />, tint: "#fef3c7", color: "#b45309" },
+  { key: "offices", label: "Offices", icon: <ShopOutlined />, tint: "#eff7fb", color: "#095a7e" },
+  { key: "users", label: "Users", icon: <TeamOutlined />, tint: "#f8e4e7", color: "#9c3a4f" },
+  { key: "visitors", label: "Visitors", icon: <UserOutlined />, tint: "#fef6e7", color: "#b25a06" },
   { key: "passes", label: "Passes", icon: <IdcardOutlined />, tint: "#fce7f3", color: "#be185d" },
 ];
 
@@ -178,7 +178,7 @@ const CompanyDetail = () => {
 
   // Registration first, then the latest status change (only the latest is stored).
   const history = [
-    { color: "#0e7490", children: (<><b>Registered</b><div className="muted">{formatDate(company.createdAt)}</div></>) },
+    { color: "#095a7e", children: (<><b>Registered</b><div className="muted">{formatDate(company.createdAt)}</div></>) },
   ];
   if (company.statusUpdatedAt && company.approvalStatus !== "pending") {
     history.push({
@@ -255,7 +255,7 @@ const CompanyDetail = () => {
       <Row gutter={[16, 16]}>
         <Col xs={24} lg={14}>
           <Card className="panel" title="Registration details" style={{ marginBottom: 16 }}>
-            <Descriptions column={1} size="small" styles={{ label: { width: 150, color: "#5b6b7d" } }}>
+            <Descriptions column={1} size="small" styles={{ label: { width: 150, color: "#52677c" } }}>
               <Descriptions.Item label="Company name">{company.companyName}</Descriptions.Item>
               <Descriptions.Item label="Admin name">{company.adminName || "—"}</Descriptions.Item>
               <Descriptions.Item label="Admin email">
@@ -305,7 +305,7 @@ const CompanyDetail = () => {
                 <List.Item>
                   <List.Item.Meta
                     avatar={
-                      <div className="stat-icon" style={{ width: 34, height: 34, fontSize: 15, background: "#eef3f8", color: "#0e7490" }}>
+                      <div className="stat-icon" style={{ width: 34, height: 34, fontSize: 15, background: "#e6edf3", color: "#095a7e" }}>
                         <EnvironmentOutlined />
                       </div>
                     }

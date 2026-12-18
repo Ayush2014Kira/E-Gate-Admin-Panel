@@ -148,9 +148,9 @@ const Dashboard = () => {
       {stats?.plans && (
         <Row gutter={[16, 16]} style={{ marginTop: 16 }}>
           {[
-            { key: "expiring", label: "Plans ending this week", icon: <ClockCircleOutlined />, bg: "#fef3c7", color: "#b45309" },
+            { key: "expiring", label: "Plans ending this week", icon: <ClockCircleOutlined />, bg: "#fef6e7", color: "#b25a06" },
             { key: "grace", label: "In grace", icon: <WarningOutlined />, bg: "#ffedd5", color: "#9a3412" },
-            { key: "expired", label: "Expired plans", icon: <CloseCircleOutlined />, bg: "#fee2e2", color: "#b91c1c" },
+            { key: "expired", label: "Expired plans", icon: <CloseCircleOutlined />, bg: "#fdeeec", color: "#b42318" },
           ].map((p) => (
             <Col xs={24} sm={8} key={p.key}>
               <button type="button" className="stat-card" onClick={() => navigate(`/companies?plan=${p.key}`)}>
@@ -200,10 +200,10 @@ const Dashboard = () => {
         <Col xs={24} lg={10}>
           <Card className="panel" title="Across VizyGate" style={{ height: "100%" }} loading={!stats}>
             {[
-              { icon: <RiseOutlined />, label: "New in the last 7 days", value: stats?.newThisWeek, tint: "#e0f2fe", color: "#0369a1" },
-              { icon: <TeamOutlined />, label: "Users in all companies", value: stats?.users, tint: "#ede9fe", color: "#6d28d9" },
+              { icon: <RiseOutlined />, label: "New in the last 7 days", value: stats?.newThisWeek, tint: "#eff7fb", color: "#095a7e" },
+              { icon: <TeamOutlined />, label: "Users in all companies", value: stats?.users, tint: "#f8e4e7", color: "#9c3a4f" },
               { icon: <IdcardOutlined />, label: "Passes issued", value: stats?.passes, tint: "#fce7f3", color: "#be185d" },
-              { icon: <BankOutlined />, label: "Approved companies", value: companies.approved, tint: "#dcfce7", color: "#15803d" },
+              { icon: <BankOutlined />, label: "Approved companies", value: companies.approved, tint: "#e9f7ef", color: "#12804a" },
             ].map((m) => (
               <div className="metric-row" key={m.label}>
                 <div className="stat-icon" style={{ background: m.tint, color: m.color }}>
